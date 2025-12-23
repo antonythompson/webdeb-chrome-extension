@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSP Monitor - Antz Web Dev Tools</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-title">
+        <h1>CSP Monitor</h1>
+        <div id="currentDomain" class="current-domain"></div>
+        <div id="currentUrl" class="current-url"></div>
+      </div>
+      <div class="header-actions">
+        <button id="refreshCspBtn" class="btn btn-small" title="Refresh CSP from page">Fetch CSP</button>
+        <button id="clearBtn" class="btn btn-small" title="Clear all violations">Clear</button>
+      </div>
+    </header>
+
+    <div id="currentCsp" class="section current-csp" style="display: none;">
+      <h2>Current CSP</h2>
+      <div id="cspStatus" class="csp-status"></div>
+      <div id="cspDirectives" class="csp-directives"></div>
+    </div>
+
+    <div id="noViolations" class="empty-state">
+      <div class="empty-icon">&#128274;</div>
+      <p>No CSP violations detected</p>
+      <small>Violations will appear here when resources are blocked</small>
+    </div>
+
+    <div id="violations" class="violations-container" style="display: none;">
+      <div class="section">
+        <h2>Blocked Resources</h2>
+        <div id="violationsList"></div>
+      </div>
+
+      <div class="section">
+        <h2>Generate CSP</h2>
+        <div class="options-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="includeSelf" checked>
+            <span>Include 'self'</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="mergeExisting" checked>
+            <span>Merge with existing CSP</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="reportOnly">
+            <span>Report-Only mode</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="multiLine" checked>
+            <span>Multi-line format</span>
+          </label>
+        </div>
+
+        <div class="format-tabs">
+          <button class="tab active" data-format="htaccess">.htaccess</button>
+          <button class="tab" data-format="nginx">nginx</button>
+          <button class="tab" data-format="php">PHP</button>
+          <button class="tab" data-format="nodejs">Node.js</button>
+          <button class="tab" data-format="html">HTML</button>
+          <button class="tab" data-format="wordpress">WordPress</button>
+          <button class="tab" data-format="laravel">Laravel</button>
+          <button class="tab" data-format="django">Django</button>
+        </div>
+
+        <div class="code-container">
+          <pre id="codeOutput"><code></code></pre>
+          <button id="copyBtn" class="btn btn-copy" title="Copy to clipboard">
+            <span class="copy-icon">&#128203;</span>
+            <span class="copy-text">Copy</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../lib/csp-utils.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

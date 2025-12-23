@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate CSP Monitor Icons</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background: #1a1b26; color: #c0caf5; }
+    .icon-preview { display: inline-block; margin: 10px; text-align: center; }
+    canvas { border: 1px solid #3b4261; border-radius: 8px; }
+    button { margin-top: 20px; padding: 10px 20px; cursor: pointer; }
+    a { color: #7aa2f7; display: block; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>CSP Monitor Icon Generator</h1>
+  <p>Click the links below to download each icon size:</p>
+
+  <div class="icon-preview">
+    <canvas id="icon16" width="16" height="16"></canvas>
+    <br><a id="download16" download="icon16.png">Download 16px</a>
+  </div>
+
+  <div class="icon-preview">
+    <canvas id="icon48" width="48" height="48"></canvas>
+    <br><a id="download48" download="icon48.png">Download 48px</a>
+  </div>
+
+  <div class="icon-preview">
+    <canvas id="icon128" width="128" height="128"></canvas>
+    <br><a id="download128" download="icon128.png">Download 128px</a>
+  </div>
+
+  <p style="margin-top: 30px; color: #565f89;">
+    After downloading, move the icons to the <code>icons/</code> folder.
+  </p>
+
+  <script>
+    function drawIcon(canvas) {
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      const padding = size * 0.1;
+      const innerSize = size - padding * 2;
+
+      // Background
+      ctx.fillStyle = '#7aa2f7';
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, size * 0.15);
+      ctx.fill();
+
+      // Shield shape
+      ctx.fillStyle = '#1a1b26';
+      ctx.beginPath();
+      const shieldX = padding + innerSize * 0.15;
+      const shieldY = padding + innerSize * 0.1;
+      const shieldW = innerSize * 0.7;
+      const shieldH = innerSize * 0.8;
+
+      ctx.moveTo(shieldX + shieldW / 2, shieldY);
+      ctx.lineTo(shieldX + shieldW, shieldY + shieldH * 0.3);
+      ctx.lineTo(shieldX + shieldW, shieldY + shieldH * 0.5);
+      ctx.quadraticCurveTo(
+        shieldX + shieldW,
+        shieldY + shieldH,
+        shieldX + shieldW / 2,
+        shieldY + shieldH
+      );
+      ctx.quadraticCurveTo(
+        shieldX,
+        shieldY + shieldH,
+        shieldX,
+        shieldY + shieldH * 0.5
+      );
+      ctx.lineTo(shieldX, shieldY + shieldH * 0.3);
+      ctx.closePath();
+      ctx.fill();
+
+      // Checkmark
+      ctx.strokeStyle = '#9ece6a';
+      ctx.lineWidth = size * 0.08;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      const checkX = shieldX + shieldW * 0.25;
+      const checkY = shieldY + shieldH * 0.5;
+      ctx.moveTo(checkX, checkY);
+      ctx.lineTo(checkX + shieldW * 0.2, checkY + shieldH * 0.2);
+      ctx.lineTo(checkX + shieldW * 0.5, checkY - shieldH * 0.15);
+      ctx.stroke();
+    }
+
+    // Draw all icons
+    ['icon16', 'icon48', 'icon128'].forEach(id => {
+      const canvas = document.getElementById(id);
+      drawIcon(canvas);
+
+      // Set download link
+      const link = document.getElementById('download' + id.replace('icon', ''));
+      link.href = canvas.toDataURL('image/png');
+    });
+  </script>
+</body>
+</html>
